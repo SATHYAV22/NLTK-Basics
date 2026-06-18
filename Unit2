@@ -1,0 +1,72 @@
+# NLP BASICS USING NLTK
+
+import nltk
+
+# Download required resources (run once)
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
+
+from nltk.tokenize import word_tokenize, sent_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag, FreqDist
+
+# Sample Text
+text = """
+Natural Language Processing (NLP) is a field of Artificial Intelligence.
+It helps computers understand human language.
+"""
+
+print("===== ORIGINAL TEXT =====")
+print(text)
+
+# 1. Sentence Tokenization
+print("\n===== SENTENCE TOKENIZATION =====")
+sentences = sent_tokenize(text)
+print(sentences)
+
+# 2. Word Tokenization
+print("\n===== WORD TOKENIZATION =====")
+words = word_tokenize(text)
+print(words)
+
+# 3. Stop Word Removal
+print("\n===== STOP WORD REMOVAL =====")
+stop_words = set(stopwords.words('english'))
+filtered_words = [word for word in words if word.lower() not in stop_words]
+print(filtered_words)
+
+# 4. Stemming
+print("\n===== STEMMING =====")
+stemmer = PorterStemmer()
+
+for word in filtered_words:
+    print(word, "->", stemmer.stem(word))
+
+# 5. Lemmatization
+print("\n===== LEMMATIZATION =====")
+lemmatizer = WordNetLemmatizer()
+
+for word in filtered_words:
+    print(word, "->", lemmatizer.lemmatize(word))
+
+# 6. POS Tagging
+print("\n===== POS TAGGING =====")
+pos_tags = pos_tag(words)
+print(pos_tags)
+
+# 7. Frequency Distribution
+print("\n===== WORD FREQUENCY =====")
+freq = FreqDist(words)
+print(freq.most_common())
+
+# 8. Bigrams
+print("\n===== BIGRAMS =====")
+from nltk.util import ngrams
+
+bigrams = list(ngrams(words, 2))
+print(bigrams)
+
+print("\n===== NLP BASICS COMPLETED =====")
